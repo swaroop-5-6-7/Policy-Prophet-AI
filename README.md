@@ -1,5 +1,7 @@
 # Policy Prophet AI
 
+**Live Demo:** [https://policy-prophet-ai.vercel.app](https://policy-prophet-ai.vercel.app)
+
 A health insurance cost estimator powered by Scikit-Learn, Flask, and a clean web UI. Enter basic health and lifestyle details to get an instant annual & monthly premium estimate, risk tier, 80% confidence range, and ways to lower your cost.
 
 ---
