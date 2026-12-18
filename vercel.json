@@ -10,6 +10,18 @@
             "use": "@vercel/static"
         },
         {
+            "src": "docs.html",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "products.html",
+            "use": "@vercel/static"
+        },
+        {
+            "src": "security.html",
+            "use": "@vercel/static"
+        },
+        {
             "src": "styles.css",
             "use": "@vercel/static"
         },
@@ -29,6 +41,14 @@
     "routes": [
         {
             "src": "/predict",
+            "dest": "app.py"
+        },
+        {
+            "src": "/metrics",
+            "dest": "app.py"
+        },
+        {
+            "src": "/health",
             "dest": "app.py"
         },
         {

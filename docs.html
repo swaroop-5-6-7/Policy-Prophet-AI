@@ -125,21 +125,21 @@
             <h2>Architecture</h2>
             <p>The application architecture separates the presentation layer from the predictive logic.</p>
             <ul>
-                <li><strong>Frontend:</strong> A static, responsive interface built with HTML5, Vanilla CSS, and Vanilla JavaScript. It captures user inputs and visualizes predictions dynamically using Chart.js.</li>
-                <li><strong>Backend:</strong> A Python Flask API that loads the pre-trained Machine Learning model (`model.pkl`) into memory and exposes RESTful endpoints for real-time predictions.</li>
-                <li><strong>Model:</strong> A robust Scikit-Learn `RandomForestRegressor` trained on historical Medical Cost Personal Datasets. Variables include Age, Biological Sex, BMI, Dependents, Tobacco Usage, and Geographic Region.</li>
+                <li><strong>Frontend:</strong> A static, responsive interface built with HTML5, Vanilla CSS, and Vanilla JavaScript. It captures demographic and clinical underwriting inputs, renders live Chart.js cohort benchmarks, counterfactual savings drivers, and model telemetry.</li>
+                <li><strong>Backend:</strong> A Python Flask API (`app.py`) serving `/predict`, `/metrics`, and `/health` from the trained multi-model pipeline bundle (`model.pkl`) and benchmark telemetry (`metrics.json`).</li>
+                <li><strong>Machine Learning Pipeline:</strong> Compares 6 model families (`StackingEnsemble`, `HistGradientBoosting`, `GradientBoosting`, `RandomForest`, `ExtraTrees`, `PolynomialRidge`) with engineered actuarial interactions (`features.py`) and quantile regressors for 80% prediction intervals on both `insurance.csv` and the expanded `insurance_actuarial.csv` dataset.</li>
             </ul>
         </div>
 
         <div class="doc-section">
             <h2>API Reference</h2>
-            <p>The prediction engine exposes a single REST endpoint for calculating estimated premium costs.</p>
+            <p>The prediction engine exposes REST endpoints for real-time premium estimation, counterfactual insights, and model telemetry.</p>
 
             <h3>Predict Premium</h3>
             <div class="api-endpoint">
                 <span class="api-method">POST</span> /predict
             </div>
-            <p>Calculates the annual health insurance premium based on demographic and health indicators.</p>
+            <p>Calculates annual and monthly premiums, 80% confidence intervals, real cohort comparisons, and counterfactual savings drivers.</p>
 
             <h3>Request Payload (JSON)</h3>
             <div class="code-block">
@@ -149,25 +149,40 @@
   "bmi": 28.5,
   "children": 1,
   "smoker": "No",
-  "region": "Northeast"
+  "region": "Northeast",
+  "chronic_condition": "none",
+  "exercise_frequency": "moderate",
+  "coverage_tier": "standard",
+  "family_history": "No",
+  "alcohol_consumption": "none",
+  "model_name": "StackingEnsemble"
 }
             </div>
 
             <ul>
-                <li><strong>age</strong> (integer): The age of the applicant (0-150).</li>
+                <li><strong>age</strong> (number): Applicant age (0-120).</li>
                 <li><strong>sex</strong> (string): "Male" or "Female".</li>
-                <li><strong>bmi</strong> (float): Body Mass Index (10.0 - 60.0).</li>
-                <li><strong>children</strong> (integer): Number of dependents (0-5+).</li>
+                <li><strong>bmi</strong> (number): Body Mass Index (10.0 - 70.0).</li>
+                <li><strong>children</strong> (integer): Number of dependents (0-15).</li>
                 <li><strong>smoker</strong> (string): Tobacco usage ("Yes" or "No").</li>
                 <li><strong>region</strong> (string): Geographic location ("Northeast", "Northwest", "Southeast", "Southwest").</li>
+                <li><strong>chronic_condition</strong> (string, optional): "none", "asthma", "hypertension", "diabetes", or "heart_disease".</li>
+                <li><strong>exercise_frequency</strong> (string, optional): "active", "moderate", or "sedentary".</li>
+                <li><strong>coverage_tier</strong> (string, optional): "basic", "standard", or "comprehensive".</li>
+                <li><strong>family_history</strong> (string, optional): "Yes" or "No".</li>
+                <li><strong>alcohol_consumption</strong> (string, optional): "none", "occasional", or "heavy".</li>
+                <li><strong>model_name</strong> (string, optional): Target engine ("StackingEnsemble", "HistGradientBoosting", "GradientBoosting", "RandomForest", "ExtraTrees", "PolynomialRidge").</li>
             </ul>
 
-            <h3>Success Response</h3>
-            <div class="code-block">
-{
-  "predicted_cost": 4725.32
-}
+            <h3>Model Telemetry &amp; Health</h3>
+            <div class="api-endpoint">
+                <span class="api-method">GET</span> /metrics
             </div>
+            <p>Returns full model evaluation metrics (R², Adjusted R², 5-Fold CV R², MAE, RMSE, MedAE, MAPE, ±15% Tolerance Accuracy, Risk-Tier Accuracy &amp; F1) and permutation feature importances.</p>
+            <div class="api-endpoint">
+                <span class="api-method">GET</span> /health
+            </div>
+            <p>Returns service status, active production model name, available models, and test R².</p>
         </div>
 
         <div class="doc-section">

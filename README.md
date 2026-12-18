@@ -1,62 +1,62 @@
-# 🏛️ Policy Prophet AI: Architectural Ledger Premium Estimator
+# 🏛️ Policy Prophet AI: Actuarial Risk & Premium Intelligence Engine
 
-A high-fidelity, end-to-end Machine Learning web application designed to predict health insurance coverage costs with institutional precision. 
+An end-to-end Machine Learning web application that predicts annual health insurance premiums with multi-model stacking, quantile confidence intervals, counterfactual risk optimization, and live evaluation telemetry.
 
-This project combines a robust Python-based Random Forest Machine Learning model with a premium, corporate-style web interface ("Architectural Ledger") to provide users with real-time actuarial risk assessments.
-
-## ✨ Key Features
-- **Real-Time Risk Assessment**: Input your personal health and demographic metrics to receive instant annual premium estimates.
-- **Institutional-Grade UI/UX**: Designed with a clean, professional aesthetic, featuring interactive toggles, responsive layouts, and dynamic micro-animations.
-- **Robust Machine Learning backend**: Powered by a `RandomForestRegressor` trained on historical actuarial data for high accuracy.
-- **API Integration**: Seamless communication between the static frontend and Flask backend using RESTful endpoints and CORS.
-
-## 🛠️ Technology Stack
-- **Frontend**: HTML5, CSS3 (Vanilla), Vanilla JavaScript, FontAwesome (Icons), Google Fonts (Inter).
-- **Backend**: Python 3, Flask, Flask-CORS.
-- **Machine Learning**: Scikit-Learn (Random Forest), Pandas, NumPy, Pickle.
-- **Dataset**: Built using the [Medical Cost Personal Datasets](https://github.com/stedy/Machine-Learning-with-R-datasets/blob/master/insurance.csv).
+## ✨ What Was Upgraded
+- **Expanded Actuarial Dataset (`insurance_actuarial.csv`)**: 3,500 records anchored to the empirical Medical Cost Personal Dataset (`insurance.csv`, 1,338 records) and enriched with 5 additional underwriting attributes: `chronic_condition`, `exercise_frequency`, `coverage_tier`, `family_history`, and `alcohol_consumption`.
+- **Shared Feature Engineering (`features.py`)**: Domain-driven non-linear and interaction features (`smoker_obese`, `smoker_chronic`, `age_bmi`, `lifestyle_risk_index`, BMI/age brackets) inside leak-free scikit-learn `Pipeline` + `ColumnTransformer` objects.
+- **Multi-Model Benchmarking & Stacking (`train_model.py`)**: Benchmarks 6 model families (`StackingEnsemble`, `HistGradientBoosting`, `GradientBoosting`, `RandomForest`, `ExtraTrees`, `PolynomialRidge`) with 5-Fold Cross-Validation on **both** `insurance.csv` and `insurance_actuarial.csv`.
+- **Comprehensive Evaluation Metrics (`metrics.json`)**:
+  - Regression: `R²`, `Adjusted R²`, `5-Fold CV R²`, `MAE`, `RMSE`, `MedAE`, `MAPE (%)`, `Explained Variance`, `Max Error`, and `Within ±15% / ±20% Tolerance Accuracy`.
+  - Risk-Tier Classification: `Risk-Tier Accuracy`, `Macro F1`, and `Weighted F1` across `Low Risk`, `Medium Risk`, and `High Risk`.
+- **Uncertainty Quantification & Counterfactual API (`app.py`)**:
+  - Quantile Gradient Boosting (`alpha=0.08` & `alpha=0.92`) provides prediction intervals alongside point estimates.
+  - `/predict` computes real cohort benchmarks, multi-model consensus predictions, and live counterfactual savings ("What-If" drivers).
+  - `/metrics` and `/health` expose live model leaderboard and permutation feature importances to the UI.
+- **Interactive Architectural Ledger Frontend (`index.html`, `script.js`, `styles.css`)**:
+  - Expanded underwriting form with prediction engine selector.
+  - Real dataset cohort comparison Chart.js graph, 80% confidence interval chip, counterfactual savings cards, and live model telemetry leaderboard.
 
 ## 📂 Project Structure
 ```text
 .
-├── app.py               # Flask backend application serving the API
-├── train_model.py       # Script to train the ML model and generate pickel file
-├── index.html           # Frontend entry point
-├── styles.css           # Vanilla CSS for the Architectural Ledger theme
-├── script.js            # Frontend logic to handle form submission and API calls
-├── model.pkl            # Pre-trained Random Forest model
-└── insurance.csv        # Historical dataset used for training
+├── app.py                     # Flask REST API (/predict, /metrics, /health)
+├── features.py                # Shared ActuarialFeatureEngineer, preprocessor & metrics suite
+├── generate_dataset.py        # Calibrated 3,500-row actuarial dataset generator
+├── train_model.py             # Multi-model training, CV, quantiles & permutation importance
+├── test_project.py            # End-to-end unit and API integration tests
+├── insurance.csv              # Original Medical Cost Personal Dataset (1,338 rows)
+├── insurance_actuarial.csv    # Enriched 11-feature actuarial dataset (3,500 rows)
+├── model.pkl                  # Serialized multi-model + quantile bundle
+├── metrics.json               # Full evaluation metrics, importances & cohort stats
+├── index.html                 # Frontend UI + telemetry dashboard
+├── script.js                  # Frontend logic, Chart.js & live telemetry rendering
+├── styles.css                 # Architectural Ledger theme styles
+├── docs.html                  # Updated API & architecture documentation
+├── products.html              # Product suite overview
+├── security.html              # Security & privacy roadmap
+└── vercel.json                # Vercel deployment routing
 ```
 
 ## 🚀 How to Run Locally
 
-### Prerequisites
-Make sure you have Python 3 installed. You'll need the following libraries:
-```bash
-pip install flask flask-cors pandas numpy scikit-learn
-```
-
-### Setup Instructions
-1. **Clone the repository:**
+1. **Install dependencies:**
    ```bash
-   git clone https://github.com/swaroop-5-6-7/Policy-Prophet-AI.git
-   cd Policy-Prophet-AI
+   pip install -r requirements.txt
    ```
 
-2. **Train the Model (Optional):**
-   If `model.pkl` is missing or you want to retrain the model, run:
+2. **Train & benchmark models (generates `model.pkl`, `metrics.json`, `insurance_actuarial.csv`):**
    ```bash
    python train_model.py
    ```
 
-3. **Start the Backend Server:**
+3. **Run verification tests:**
+   ```bash
+   python test_project.py
+   ```
+
+4. **Start the Flask API:**
    ```bash
    python app.py
    ```
-   The Flask API will start running on `http://127.0.0.1:5000`.
-
-4. **Launch the Frontend:**
-   Simply open the `index.html` file in your preferred web browser.
-
-## 🛡️ Architecture & Data Privacy
-The application architecture separates the presentation layer from the predictive logic. The static frontend sends JSON payloads to the Flask API, which loads the serialized ML model to compute the estimate. All estimations are processed in real-time, and personal health metrics are not persistently stored after calculation.
+   The API runs on `http://127.0.0.1:5000`. Open `index.html` in your browser to use the estimator and telemetry dashboard.

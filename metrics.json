@@ -1,0 +1,568 @@
+{
+  "trained_at": "2026-12-18T11:27:21.610669+00:00",
+  "classic_dataset": {
+    "name": "insurance.csv",
+    "rows": 1338,
+    "features": [
+      "age",
+      "sex",
+      "bmi",
+      "children",
+      "smoker",
+      "region"
+    ],
+    "original_baseline": {
+      "model": "OriginalRandomForestBaseline",
+      "train": {
+        "r2": 0.9747,
+        "adjusted_r2": 0.9744,
+        "mae": 1036.62,
+        "rmse": 1912.47,
+        "medae": 440.32,
+        "mape_pct": 12.32,
+        "explained_variance": 0.9747,
+        "max_error": 10374.97,
+        "within_15pct_acc": 73.46,
+        "within_20pct_acc": 81.12,
+        "risk_tier_acc_pct": 92.34,
+        "risk_tier_macro_f1_pct": 91.38,
+        "risk_tier_weighted_f1_pct": 92.5
+      },
+      "test": {
+        "r2": 0.8634,
+        "adjusted_r2": 0.8586,
+        "mae": 2571.77,
+        "rmse": 4605.89,
+        "medae": 1251.35,
+        "mape_pct": 31.31,
+        "explained_variance": 0.8647,
+        "max_error": 21830.69,
+        "within_15pct_acc": 50.0,
+        "within_20pct_acc": 57.46,
+        "risk_tier_acc_pct": 84.7,
+        "risk_tier_macro_f1_pct": 82.8,
+        "risk_tier_weighted_f1_pct": 85.31
+      }
+    },
+    "models": {
+      "PolynomialRidge": {
+        "train": {
+          "r2": 0.8785,
+          "adjusted_r2": 0.8751,
+          "mae": 2328.15,
+          "rmse": 4187.85,
+          "medae": 1364.03,
+          "mape_pct": 27.33,
+          "explained_variance": 0.8785,
+          "max_error": 23411.87,
+          "within_15pct_acc": 46.92,
+          "within_20pct_acc": 57.94,
+          "risk_tier_acc_pct": 85.05,
+          "risk_tier_macro_f1_pct": 84.11,
+          "risk_tier_weighted_f1_pct": 85.32
+        },
+        "test": {
+          "r2": 0.87,
+          "adjusted_r2": 0.8542,
+          "mae": 2498.22,
+          "rmse": 4492.2,
+          "medae": 1518.34,
+          "mape_pct": 31.01,
+          "explained_variance": 0.8706,
+          "max_error": 21861.51,
+          "within_15pct_acc": 41.42,
+          "within_20pct_acc": 51.12,
+          "risk_tier_acc_pct": 85.82,
+          "risk_tier_macro_f1_pct": 84.32,
+          "risk_tier_weighted_f1_pct": 86.41
+        },
+        "cv_r2_mean": 0.8533,
+        "cv_r2_std": 0.0266
+      },
+      "RandomForest": {
+        "train": {
+          "r2": 0.9058,
+          "adjusted_r2": 0.9031,
+          "mae": 2035.8,
+          "rmse": 3687.81,
+          "medae": 1071.02,
+          "mape_pct": 23.62,
+          "explained_variance": 0.9058,
+          "max_error": 20277.34,
+          "within_15pct_acc": 51.87,
+          "within_20pct_acc": 62.8,
+          "risk_tier_acc_pct": 86.17,
+          "risk_tier_macro_f1_pct": 85.23,
+          "risk_tier_weighted_f1_pct": 86.47
+        },
+        "test": {
+          "r2": 0.8725,
+          "adjusted_r2": 0.857,
+          "mae": 2433.49,
+          "rmse": 4448.25,
+          "medae": 1259.0,
+          "mape_pct": 29.42,
+          "explained_variance": 0.873,
+          "max_error": 21651.58,
+          "within_15pct_acc": 45.52,
+          "within_20pct_acc": 51.49,
+          "risk_tier_acc_pct": 85.45,
+          "risk_tier_macro_f1_pct": 83.42,
+          "risk_tier_weighted_f1_pct": 85.97
+        },
+        "cv_r2_mean": 0.851,
+        "cv_r2_std": 0.0308
+      },
+      "ExtraTrees": {
+        "train": {
+          "r2": 0.9132,
+          "adjusted_r2": 0.9108,
+          "mae": 1906.86,
+          "rmse": 3538.95,
+          "medae": 933.93,
+          "mape_pct": 21.89,
+          "explained_variance": 0.9132,
+          "max_error": 20981.22,
+          "within_15pct_acc": 57.57,
+          "within_20pct_acc": 66.73,
+          "risk_tier_acc_pct": 87.66,
+          "risk_tier_macro_f1_pct": 86.48,
+          "risk_tier_weighted_f1_pct": 87.89
+        },
+        "test": {
+          "r2": 0.8711,
+          "adjusted_r2": 0.8554,
+          "mae": 2421.69,
+          "rmse": 4472.65,
+          "medae": 1239.47,
+          "mape_pct": 29.85,
+          "explained_variance": 0.8715,
+          "max_error": 21556.99,
+          "within_15pct_acc": 50.75,
+          "within_20pct_acc": 59.7,
+          "risk_tier_acc_pct": 85.45,
+          "risk_tier_macro_f1_pct": 83.63,
+          "risk_tier_weighted_f1_pct": 86.0
+        },
+        "cv_r2_mean": 0.8514,
+        "cv_r2_std": 0.0269
+      },
+      "GradientBoosting": {
+        "train": {
+          "r2": 0.9461,
+          "adjusted_r2": 0.9446,
+          "mae": 1560.04,
+          "rmse": 2788.55,
+          "medae": 888.52,
+          "mape_pct": 18.88,
+          "explained_variance": 0.9461,
+          "max_error": 14046.26,
+          "within_15pct_acc": 58.97,
+          "within_20pct_acc": 68.32,
+          "risk_tier_acc_pct": 87.29,
+          "risk_tier_macro_f1_pct": 86.23,
+          "risk_tier_weighted_f1_pct": 87.61
+        },
+        "test": {
+          "r2": 0.869,
+          "adjusted_r2": 0.853,
+          "mae": 2481.91,
+          "rmse": 4509.81,
+          "medae": 1305.3,
+          "mape_pct": 30.5,
+          "explained_variance": 0.8695,
+          "max_error": 22248.86,
+          "within_15pct_acc": 44.03,
+          "within_20pct_acc": 51.49,
+          "risk_tier_acc_pct": 86.19,
+          "risk_tier_macro_f1_pct": 84.63,
+          "risk_tier_weighted_f1_pct": 86.74
+        },
+        "cv_r2_mean": 0.8431,
+        "cv_r2_std": 0.0288
+      },
+      "HistGradientBoosting": {
+        "train": {
+          "r2": 0.9293,
+          "adjusted_r2": 0.9273,
+          "mae": 1822.63,
+          "rmse": 3194.06,
+          "medae": 977.34,
+          "mape_pct": 22.62,
+          "explained_variance": 0.9293,
+          "max_error": 18089.46,
+          "within_15pct_acc": 55.23,
+          "within_20pct_acc": 64.21,
+          "risk_tier_acc_pct": 87.2,
+          "risk_tier_macro_f1_pct": 85.87,
+          "risk_tier_weighted_f1_pct": 87.45
+        },
+        "test": {
+          "r2": 0.8656,
+          "adjusted_r2": 0.8493,
+          "mae": 2531.54,
+          "rmse": 4567.18,
+          "medae": 1427.23,
+          "mape_pct": 32.64,
+          "explained_variance": 0.8661,
+          "max_error": 23927.81,
+          "within_15pct_acc": 47.01,
+          "within_20pct_acc": 55.6,
+          "risk_tier_acc_pct": 84.33,
+          "risk_tier_macro_f1_pct": 82.26,
+          "risk_tier_weighted_f1_pct": 84.96
+        },
+        "cv_r2_mean": 0.8414,
+        "cv_r2_std": 0.0271
+      },
+      "StackingEnsemble": {
+        "train": {
+          "r2": 0.8847,
+          "adjusted_r2": 0.8815,
+          "mae": 2209.05,
+          "rmse": 4079.13,
+          "medae": 1248.42,
+          "mape_pct": 25.78,
+          "explained_variance": 0.8847,
+          "max_error": 22873.77,
+          "within_15pct_acc": 48.88,
+          "within_20pct_acc": 59.16,
+          "risk_tier_acc_pct": 85.23,
+          "risk_tier_macro_f1_pct": 84.28,
+          "risk_tier_weighted_f1_pct": 85.52
+        },
+        "test": {
+          "r2": 0.8736,
+          "adjusted_r2": 0.8582,
+          "mae": 2409.13,
+          "rmse": 4429.82,
+          "medae": 1452.34,
+          "mape_pct": 29.6,
+          "explained_variance": 0.8739,
+          "max_error": 21264.15,
+          "within_15pct_acc": 41.04,
+          "within_20pct_acc": 50.0,
+          "risk_tier_acc_pct": 85.82,
+          "risk_tier_macro_f1_pct": 84.32,
+          "risk_tier_weighted_f1_pct": 86.41
+        },
+        "cv_r2_mean": 0.8569,
+        "cv_r2_std": 0.0301
+      }
+    }
+  },
+  "actuarial_dataset": {
+    "name": "insurance_actuarial.csv",
+    "rows": 3500,
+    "train_rows": 2800,
+    "test_rows": 700,
+    "features": [
+      "age",
+      "sex",
+      "bmi",
+      "children",
+      "smoker",
+      "region",
+      "chronic_condition",
+      "exercise_frequency",
+      "coverage_tier",
+      "family_history",
+      "alcohol_consumption"
+    ],
+    "best_model": "StackingEnsemble",
+    "interval_80_coverage_pct": 81.29,
+    "models": {
+      "PolynomialRidge": {
+        "train": {
+          "r2": 0.9728,
+          "adjusted_r2": 0.9723,
+          "mae": 2007.9,
+          "rmse": 2915.52,
+          "medae": 1384.3,
+          "mape_pct": 14.88,
+          "explained_variance": 0.9728,
+          "max_error": 23825.91,
+          "within_15pct_acc": 65.86,
+          "within_20pct_acc": 78.11,
+          "risk_tier_acc_pct": 89.96,
+          "risk_tier_macro_f1_pct": 90.01,
+          "risk_tier_weighted_f1_pct": 89.98
+        },
+        "test": {
+          "r2": 0.9614,
+          "adjusted_r2": 0.9581,
+          "mae": 2246.45,
+          "rmse": 3278.89,
+          "medae": 1560.87,
+          "mape_pct": 16.74,
+          "explained_variance": 0.9614,
+          "max_error": 25587.45,
+          "within_15pct_acc": 60.43,
+          "within_20pct_acc": 72.29,
+          "risk_tier_acc_pct": 87.86,
+          "risk_tier_macro_f1_pct": 87.89,
+          "risk_tier_weighted_f1_pct": 87.88
+        },
+        "cv_r2_mean": 0.9524,
+        "cv_r2_std": 0.004
+      },
+      "RandomForest": {
+        "train": {
+          "r2": 0.9704,
+          "adjusted_r2": 0.9698,
+          "mae": 2032.97,
+          "rmse": 3045.28,
+          "medae": 1404.89,
+          "mape_pct": 15.87,
+          "explained_variance": 0.9704,
+          "max_error": 30714.22,
+          "within_15pct_acc": 66.5,
+          "within_20pct_acc": 77.71,
+          "risk_tier_acc_pct": 89.79,
+          "risk_tier_macro_f1_pct": 89.86,
+          "risk_tier_weighted_f1_pct": 89.82
+        },
+        "test": {
+          "r2": 0.9402,
+          "adjusted_r2": 0.9351,
+          "mae": 2682.35,
+          "rmse": 4082.25,
+          "medae": 1812.61,
+          "mape_pct": 19.82,
+          "explained_variance": 0.9402,
+          "max_error": 44518.32,
+          "within_15pct_acc": 54.14,
+          "within_20pct_acc": 67.29,
+          "risk_tier_acc_pct": 87.57,
+          "risk_tier_macro_f1_pct": 87.72,
+          "risk_tier_weighted_f1_pct": 87.66
+        },
+        "cv_r2_mean": 0.9388,
+        "cv_r2_std": 0.0052
+      },
+      "ExtraTrees": {
+        "train": {
+          "r2": 0.9727,
+          "adjusted_r2": 0.9722,
+          "mae": 1967.32,
+          "rmse": 2921.86,
+          "medae": 1400.12,
+          "mape_pct": 15.5,
+          "explained_variance": 0.9727,
+          "max_error": 35180.71,
+          "within_15pct_acc": 66.82,
+          "within_20pct_acc": 78.68,
+          "risk_tier_acc_pct": 89.61,
+          "risk_tier_macro_f1_pct": 89.72,
+          "risk_tier_weighted_f1_pct": 89.66
+        },
+        "test": {
+          "r2": 0.9381,
+          "adjusted_r2": 0.9329,
+          "mae": 2598.19,
+          "rmse": 4152.89,
+          "medae": 1697.82,
+          "mape_pct": 18.93,
+          "explained_variance": 0.9382,
+          "max_error": 43835.76,
+          "within_15pct_acc": 55.43,
+          "within_20pct_acc": 68.57,
+          "risk_tier_acc_pct": 88.71,
+          "risk_tier_macro_f1_pct": 88.84,
+          "risk_tier_weighted_f1_pct": 88.78
+        },
+        "cv_r2_mean": 0.9408,
+        "cv_r2_std": 0.0036
+      },
+      "GradientBoosting": {
+        "train": {
+          "r2": 0.984,
+          "adjusted_r2": 0.9836,
+          "mae": 1655.38,
+          "rmse": 2240.91,
+          "medae": 1230.69,
+          "mape_pct": 13.81,
+          "explained_variance": 0.984,
+          "max_error": 12174.45,
+          "within_15pct_acc": 70.89,
+          "within_20pct_acc": 81.04,
+          "risk_tier_acc_pct": 90.79,
+          "risk_tier_macro_f1_pct": 90.85,
+          "risk_tier_weighted_f1_pct": 90.81
+        },
+        "test": {
+          "r2": 0.957,
+          "adjusted_r2": 0.9533,
+          "mae": 2230.57,
+          "rmse": 3461.98,
+          "medae": 1490.68,
+          "mape_pct": 15.95,
+          "explained_variance": 0.957,
+          "max_error": 33434.72,
+          "within_15pct_acc": 64.43,
+          "within_20pct_acc": 75.43,
+          "risk_tier_acc_pct": 88.57,
+          "risk_tier_macro_f1_pct": 88.72,
+          "risk_tier_weighted_f1_pct": 88.64
+        },
+        "cv_r2_mean": 0.9538,
+        "cv_r2_std": 0.0038
+      },
+      "HistGradientBoosting": {
+        "train": {
+          "r2": 0.9856,
+          "adjusted_r2": 0.9853,
+          "mae": 1498.99,
+          "rmse": 2124.94,
+          "medae": 1083.48,
+          "mape_pct": 11.82,
+          "explained_variance": 0.9856,
+          "max_error": 18246.21,
+          "within_15pct_acc": 76.04,
+          "within_20pct_acc": 84.96,
+          "risk_tier_acc_pct": 91.36,
+          "risk_tier_macro_f1_pct": 91.41,
+          "risk_tier_weighted_f1_pct": 91.39
+        },
+        "test": {
+          "r2": 0.9542,
+          "adjusted_r2": 0.9503,
+          "mae": 2254.33,
+          "rmse": 3574.14,
+          "medae": 1483.67,
+          "mape_pct": 15.43,
+          "explained_variance": 0.9542,
+          "max_error": 38264.95,
+          "within_15pct_acc": 62.71,
+          "within_20pct_acc": 75.43,
+          "risk_tier_acc_pct": 89.29,
+          "risk_tier_macro_f1_pct": 89.44,
+          "risk_tier_weighted_f1_pct": 89.36
+        },
+        "cv_r2_mean": 0.9531,
+        "cv_r2_std": 0.0044
+      },
+      "StackingEnsemble": {
+        "train": {
+          "r2": 0.982,
+          "adjusted_r2": 0.9817,
+          "mae": 1664.45,
+          "rmse": 2370.47,
+          "medae": 1173.8,
+          "mape_pct": 12.77,
+          "explained_variance": 0.982,
+          "max_error": 16818.15,
+          "within_15pct_acc": 72.93,
+          "within_20pct_acc": 83.04,
+          "risk_tier_acc_pct": 91.21,
+          "risk_tier_macro_f1_pct": 91.26,
+          "risk_tier_weighted_f1_pct": 91.22
+        },
+        "test": {
+          "r2": 0.9615,
+          "adjusted_r2": 0.9582,
+          "mae": 2153.19,
+          "rmse": 3275.23,
+          "medae": 1406.71,
+          "mape_pct": 15.29,
+          "explained_variance": 0.9615,
+          "max_error": 31614.34,
+          "within_15pct_acc": 63.0,
+          "within_20pct_acc": 76.29,
+          "risk_tier_acc_pct": 89.14,
+          "risk_tier_macro_f1_pct": 89.24,
+          "risk_tier_weighted_f1_pct": 89.17
+        },
+        "cv_r2_mean": 0.9571,
+        "cv_r2_std": 0.003
+      }
+    },
+    "feature_importances": [
+      {
+        "feature": "smoker",
+        "importance_pct": 61.36,
+        "r2_drop": 1.2948
+      },
+      {
+        "feature": "bmi",
+        "importance_pct": 12.47,
+        "r2_drop": 0.2632
+      },
+      {
+        "feature": "age",
+        "importance_pct": 9.5,
+        "r2_drop": 0.2004
+      },
+      {
+        "feature": "chronic_condition",
+        "importance_pct": 8.58,
+        "r2_drop": 0.1811
+      },
+      {
+        "feature": "coverage_tier",
+        "importance_pct": 6.06,
+        "r2_drop": 0.1279
+      },
+      {
+        "feature": "exercise_frequency",
+        "importance_pct": 0.93,
+        "r2_drop": 0.0195
+      },
+      {
+        "feature": "children",
+        "importance_pct": 0.42,
+        "r2_drop": 0.0088
+      },
+      {
+        "feature": "family_history",
+        "importance_pct": 0.26,
+        "r2_drop": 0.0054
+      },
+      {
+        "feature": "alcohol_consumption",
+        "importance_pct": 0.2,
+        "r2_drop": 0.0042
+      },
+      {
+        "feature": "region",
+        "importance_pct": 0.18,
+        "r2_drop": 0.0039
+      },
+      {
+        "feature": "sex",
+        "importance_pct": 0.04,
+        "r2_drop": 0.0008
+      }
+    ],
+    "cohort_benchmarks": {
+      "overall_mean": 19066.13,
+      "overall_median": 13712.88,
+      "by_region": {
+        "northeast": 18921.01,
+        "northwest": 17260.04,
+        "southeast": 20967.97,
+        "southwest": 18981.73
+      },
+      "by_smoker": {
+        "no": 12789.82,
+        "yes": 43513.03
+      },
+      "by_tier": {
+        "basic": 14895.53,
+        "comprehensive": 24655.12,
+        "standard": 17731.92
+      },
+      "by_age_group": {
+        "young_adult": 12285.6,
+        "adult": 15163.63,
+        "middle_age": 21617.61,
+        "senior": 29196.64
+      },
+      "risk_tier_distribution": {
+        "Low Risk": 1231,
+        "Medium Risk": 1178,
+        "High Risk": 1091
+      }
+    }
+  }
+}

@@ -180,6 +180,86 @@
                                         <i class="fa-solid fa-map select-icon map-icon"></i>
                                     </div>
                                 </div>
+
+                                <!-- Chronic Condition -->
+                                <div class="form-group">
+                                    <label>CHRONIC CONDITION</label>
+                                    <div class="input-container">
+                                        <select id="chronic_condition" required>
+                                            <option value="none" selected>None</option>
+                                            <option value="asthma">Asthma</option>
+                                            <option value="hypertension">Hypertension</option>
+                                            <option value="diabetes">Diabetes</option>
+                                            <option value="heart_disease">Heart Disease</option>
+                                        </select>
+                                        <i class="fa-solid fa-heart-pulse select-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Exercise Frequency -->
+                                <div class="form-group">
+                                    <label>EXERCISE ROUTINE</label>
+                                    <div class="input-container">
+                                        <select id="exercise_frequency" required>
+                                            <option value="active">Active (4+ days/wk)</option>
+                                            <option value="moderate" selected>Moderate (1-3 days/wk)</option>
+                                            <option value="sedentary">Sedentary</option>
+                                        </select>
+                                        <i class="fa-solid fa-person-running select-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Coverage Tier -->
+                                <div class="form-group">
+                                    <label>COVERAGE TIER</label>
+                                    <div class="input-container">
+                                        <select id="coverage_tier" required>
+                                            <option value="basic">Basic Plan</option>
+                                            <option value="standard" selected>Standard Plan</option>
+                                            <option value="comprehensive">Comprehensive Plan</option>
+                                        </select>
+                                        <i class="fa-solid fa-layer-group select-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Alcohol Consumption -->
+                                <div class="form-group">
+                                    <label>ALCOHOL CONSUMPTION</label>
+                                    <div class="input-container">
+                                        <select id="alcohol_consumption" required>
+                                            <option value="none" selected>None</option>
+                                            <option value="occasional">Occasional</option>
+                                            <option value="heavy">Heavy</option>
+                                        </select>
+                                        <i class="fa-solid fa-wine-glass select-icon"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Family History -->
+                                <div class="form-group">
+                                    <label>FAMILY MEDICAL HISTORY</label>
+                                    <div class="toggle-group" id="family-toggle">
+                                        <button type="button" class="toggle-btn" data-value="Yes">Yes</button>
+                                        <button type="button" class="toggle-btn active" data-value="No">No</button>
+                                    </div>
+                                    <input type="hidden" id="family_history" value="No" required>
+                                </div>
+
+                                <!-- Prediction Engine -->
+                                <div class="form-group">
+                                    <label>PREDICTION ENGINE</label>
+                                    <div class="input-container">
+                                        <select id="model_name">
+                                            <option value="StackingEnsemble" selected>Stacking Ensemble (Default)</option>
+                                            <option value="HistGradientBoosting">HistGradientBoosting</option>
+                                            <option value="GradientBoosting">Gradient Boosting</option>
+                                            <option value="RandomForest">Random Forest (Tuned)</option>
+                                            <option value="ExtraTrees">Extra Trees</option>
+                                            <option value="PolynomialRidge">Polynomial Ridge</option>
+                                        </select>
+                                        <i class="fa-solid fa-microchip select-icon"></i>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Agreement Notice -->
@@ -226,17 +306,50 @@
 
                         <!-- Analysis State Wrapper (hidden initially) -->
                         <div id="result-content-state" class="hidden">
+                            <div class="result-header-meta">
+                                <span class="model-pill" id="active-model-badge">StackingEnsemble</span>
+                                <span class="risk-score-pill" id="risk-score-pill">Risk Score: --/100</span>
+                            </div>
+
                             <h3 class="result-title">Estimated Annual Premium</h3>
                             <div class="price" id="predicted-cost">₹0</div>
+
+                            <div class="sub-metrics-row">
+                                <div class="sub-metric-chip">
+                                    <span class="sub-label">Monthly Est.</span>
+                                    <strong id="monthly-cost">₹0</strong>
+                                </div>
+                                <div class="sub-metric-chip">
+                                    <span class="sub-label">80% Confidence Interval</span>
+                                    <strong id="confidence-range">₹0 – ₹0</strong>
+                                </div>
+                            </div>
+
                             <div class="risk-badge" id="risk-level">Risk Level</div>
 
-                            <div class="chart-container" style="margin-top: 2.5rem; position: relative; height: 250px; width: 100%;">
+                            <div class="chart-container" style="margin-top: 2rem; position: relative; height: 240px; width: 100%;">
                                 <canvas id="analysisChart"></canvas>
                             </div>
 
-                            <div class="insight-box" style="margin-top: 2.5rem;">
+                            <div class="insight-box" style="margin-top: 1.75rem;">
                                 <i class="fa-solid fa-lightbulb"></i>
                                 <p id="dynamic-insight">Your premium is projected based on demographic cohort comparisons.</p>
+                            </div>
+
+                            <!-- What-If Optimization Opportunities -->
+                            <div id="what-if-section" class="what-if-section hidden">
+                                <h4 class="section-mini-title">
+                                    <i class="fa-solid fa-sliders"></i> Counterfactual Savings Drivers
+                                </h4>
+                                <div id="what-if-list" class="what-if-list"></div>
+                            </div>
+
+                            <!-- Multi-Model Consensus -->
+                            <div class="consensus-section">
+                                <h4 class="section-mini-title">
+                                    <i class="fa-solid fa-diagram-project"></i> Multi-Model Consensus
+                                </h4>
+                                <div id="model-consensus-grid" class="consensus-grid"></div>
                             </div>
                         </div>
 
@@ -244,6 +357,49 @@
                 </div>
 
             </div>
+
+            <!-- Model Telemetry & Evaluation Leaderboard -->
+            <section class="telemetry-section" id="telemetry-section">
+                <div class="telemetry-header">
+                    <div>
+                        <div class="badge" style="margin-bottom: 0.75rem;">
+                            <i class="fa-solid fa-chart-line"></i> LIVE MODEL TELEMETRY
+                        </div>
+                        <h2>Actuarial Model Benchmarks &amp; Evaluation</h2>
+                        <p id="telemetry-subtitle">Loading evaluation metrics from trained pipelines...</p>
+                    </div>
+                    <div id="classic-callout" class="classic-callout hidden"></div>
+                </div>
+
+                <div class="telemetry-grid">
+                    <div class="telemetry-card table-card">
+                        <h3>Actuarial Dataset Model Leaderboard</h3>
+                        <div class="table-scroll">
+                            <table class="metrics-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model</th>
+                                        <th>Test R²</th>
+                                        <th>Adj R²</th>
+                                        <th>5-Fold CV R²</th>
+                                        <th>MAE (₹)</th>
+                                        <th>RMSE (₹)</th>
+                                        <th>MAPE</th>
+                                        <th>±15% Acc</th>
+                                        <th>Tier Acc</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="metrics-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-card">
+                        <h3>Permutation Feature Importance</h3>
+                        <div id="feature-importance-list" class="importance-list"></div>
+                    </div>
+                </div>
+            </section>
         </div>
 
     </main>
