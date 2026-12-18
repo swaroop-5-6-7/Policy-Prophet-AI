@@ -23,7 +23,7 @@ from sklearn.model_selection import KFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import PolynomialFeatures
 
-from features import (
+from ml.features import (
     ACTUARIAL_RAW_COLUMNS,
     CLASSIC_RAW_COLUMNS,
     ActuarialFeatureEngineer,
@@ -31,7 +31,7 @@ from features import (
     build_preprocessor,
     compute_evaluation_metrics,
 )
-from generate_dataset import ensure_classic_dataset, generate_actuarial_dataset
+from ml.dataset import ensure_classic_dataset, generate_actuarial_dataset
 
 RANDOM_STATE = 42
 
@@ -292,10 +292,11 @@ def format_leaderboard_table(title: str, results: dict[str, Any]) -> str:
 
 def main() -> None:
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    classic_path = os.path.join(base_dir, "insurance.csv")
-    actuarial_path = os.path.join(base_dir, "insurance_actuarial.csv")
-    model_path = os.path.join(base_dir, "model.pkl")
-    metrics_path = os.path.join(base_dir, "metrics.json")
+    ml_dir = os.path.join(base_dir, "ml")
+    classic_path = os.path.join(ml_dir, "insurance.csv")
+    actuarial_path = os.path.join(ml_dir, "insurance_actuarial.csv")
+    model_path = os.path.join(ml_dir, "model.pkl")
+    metrics_path = os.path.join(ml_dir, "metrics.json")
 
     print("1. Loading classic dataset (insurance.csv)...")
     classic_df = ensure_classic_dataset(classic_path)

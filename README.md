@@ -1,62 +1,79 @@
-# 🏛️ Policy Prophet AI: Actuarial Risk & Premium Intelligence Engine
+# Policy Prophet AI
 
-An end-to-end Machine Learning web application that predicts annual health insurance premiums with multi-model stacking, quantile confidence intervals, counterfactual risk optimization, and live evaluation telemetry.
+A health insurance cost estimator powered by Scikit-Learn, Flask, and a clean web UI. Enter basic health and lifestyle details to get an instant annual & monthly premium estimate, risk tier, 80% confidence range, and ways to lower your cost.
 
-## ✨ What Was Upgraded
-- **Expanded Actuarial Dataset (`insurance_actuarial.csv`)**: 3,500 records anchored to the empirical Medical Cost Personal Dataset (`insurance.csv`, 1,338 records) and enriched with 5 additional underwriting attributes: `chronic_condition`, `exercise_frequency`, `coverage_tier`, `family_history`, and `alcohol_consumption`.
-- **Shared Feature Engineering (`features.py`)**: Domain-driven non-linear and interaction features (`smoker_obese`, `smoker_chronic`, `age_bmi`, `lifestyle_risk_index`, BMI/age brackets) inside leak-free scikit-learn `Pipeline` + `ColumnTransformer` objects.
-- **Multi-Model Benchmarking & Stacking (`train_model.py`)**: Benchmarks 6 model families (`StackingEnsemble`, `HistGradientBoosting`, `GradientBoosting`, `RandomForest`, `ExtraTrees`, `PolynomialRidge`) with 5-Fold Cross-Validation on **both** `insurance.csv` and `insurance_actuarial.csv`.
-- **Comprehensive Evaluation Metrics (`metrics.json`)**:
-  - Regression: `R²`, `Adjusted R²`, `5-Fold CV R²`, `MAE`, `RMSE`, `MedAE`, `MAPE (%)`, `Explained Variance`, `Max Error`, and `Within ±15% / ±20% Tolerance Accuracy`.
-  - Risk-Tier Classification: `Risk-Tier Accuracy`, `Macro F1`, and `Weighted F1` across `Low Risk`, `Medium Risk`, and `High Risk`.
-- **Uncertainty Quantification & Counterfactual API (`app.py`)**:
-  - Quantile Gradient Boosting (`alpha=0.08` & `alpha=0.92`) provides prediction intervals alongside point estimates.
-  - `/predict` computes real cohort benchmarks, multi-model consensus predictions, and live counterfactual savings ("What-If" drivers).
-  - `/metrics` and `/health` expose live model leaderboard and permutation feature importances to the UI.
-- **Interactive Architectural Ledger Frontend (`index.html`, `script.js`, `styles.css`)**:
-  - Expanded underwriting form with prediction engine selector.
-  - Real dataset cohort comparison Chart.js graph, 80% confidence interval chip, counterfactual savings cards, and live model telemetry leaderboard.
+---
 
-## 📂 Project Structure
+## Project Structure
+
 ```text
-.
-├── app.py                     # Flask REST API (/predict, /metrics, /health)
-├── features.py                # Shared ActuarialFeatureEngineer, preprocessor & metrics suite
-├── generate_dataset.py        # Calibrated 3,500-row actuarial dataset generator
-├── train_model.py             # Multi-model training, CV, quantiles & permutation importance
-├── test_project.py            # End-to-end unit and API integration tests
-├── insurance.csv              # Original Medical Cost Personal Dataset (1,338 rows)
-├── insurance_actuarial.csv    # Enriched 11-feature actuarial dataset (3,500 rows)
-├── model.pkl                  # Serialized multi-model + quantile bundle
-├── metrics.json               # Full evaluation metrics, importances & cohort stats
-├── index.html                 # Frontend UI + telemetry dashboard
-├── script.js                  # Frontend logic, Chart.js & live telemetry rendering
-├── styles.css                 # Architectural Ledger theme styles
-├── docs.html                  # Updated API & architecture documentation
-├── products.html              # Product suite overview
-├── security.html              # Security & privacy roadmap
-└── vercel.json                # Vercel deployment routing
+Policy-Prophet-AI/
+├── app.py               # Flask backend API
+├── train_model.py       # Trains & evaluates all ML models
+├── index.html           # Main web app
+├── requirements.txt     # Python packages
+├── vercel.json          # Vercel deployment settings
+│
+├── ml/                  # Machine learning code, data & saved models
+│   ├── features.py      # Feature engineering & evaluation metrics
+│   ├── dataset.py       # Dataset loader & generator
+│   ├── insurance.csv    # Original dataset (1,338 rows)
+│   ├── insurance_actuarial.csv  # Extended dataset (3,500 rows)
+│   ├── model.pkl        # Saved trained models
+│   └── metrics.json     # Saved benchmark scores
+│
+├── web/                 # UI styles, scripts, animations & extra pages
+│   ├── styles.css
+│   ├── script.js
+│   ├── docs.html
+│   ├── products.html
+│   ├── security.html
+│   ├── home.json
+│   └── doctor.json
+│
+└── tests/               # Automated tests
+    └── test_project.py
 ```
 
-## 🚀 How to Run Locally
+---
 
-1. **Install dependencies:**
+## Quick Start
+
+1. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Train & benchmark models (generates `model.pkl`, `metrics.json`, `insurance_actuarial.csv`):**
-   ```bash
-   python train_model.py
-   ```
-
-3. **Run verification tests:**
-   ```bash
-   python test_project.py
-   ```
-
-4. **Start the Flask API:**
+2. **Start the backend server**
    ```bash
    python app.py
    ```
-   The API runs on `http://127.0.0.1:5000`. Open `index.html` in your browser to use the estimator and telemetry dashboard.
+   The API runs at `http://127.0.0.1:5000`.
+
+3. **Open the app**
+   Open `index.html` in your browser, fill out the form, and click **Analyze & Predict**.
+
+*(Optional)* **Retrain models** or **run tests**:
+```bash
+python train_model.py
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Model Performance
+
+The training pipeline compares 6 models (`StackingEnsemble`, `HistGradientBoosting`, `GradientBoosting`, `RandomForest`, `ExtraTrees`, and `PolynomialRidge`):
+
+| Dataset | Best Model | Test R² | 5-Fold CV R² | MAE | Risk-Tier Accuracy |
+|---|---|---:|---:|---:|---:|
+| Classic (`insurance.csv`, 1,338 rows) | `StackingEnsemble` | `0.8736` | `0.8569` | `₹2,409` | `85.82%` |
+| Actuarial (`insurance_actuarial.csv`, 3,500 rows) | `StackingEnsemble` | `0.9615` | `0.9571` | `₹2,153` | `89.14%` |
+
+---
+
+## API Endpoints
+
+- `POST /predict` — Returns estimated annual/monthly premium, 80% confidence interval, risk tier, cohort averages, and counterfactual savings tips.
+- `GET /metrics` — Returns model comparison scores and feature importances.
+- `GET /health` — Returns API health and active model info.

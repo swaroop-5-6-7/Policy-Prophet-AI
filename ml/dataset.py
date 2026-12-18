@@ -9,14 +9,14 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from features import ActuarialFeatureEngineer, build_preprocessor
+from ml.features import ActuarialFeatureEngineer, build_preprocessor
 
 CLASSIC_URL = (
     "https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv"
 )
 
 
-def ensure_classic_dataset(path: str = "insurance.csv") -> pd.DataFrame:
+def ensure_classic_dataset(path: str = "ml/insurance.csv") -> pd.DataFrame:
     """Download insurance.csv if missing and return it as a DataFrame."""
     if not os.path.exists(path):
         print(f"Downloading {path}...")
@@ -25,8 +25,8 @@ def ensure_classic_dataset(path: str = "insurance.csv") -> pd.DataFrame:
 
 
 def generate_actuarial_dataset(
-    classic_path: str = "insurance.csv",
-    output_path: str = "insurance_actuarial.csv",
+    classic_path: str = "ml/insurance.csv",
+    output_path: str = "ml/insurance_actuarial.csv",
     n_samples: int = 3500,
     seed: int = 42,
 ) -> pd.DataFrame:

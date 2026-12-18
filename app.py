@@ -11,7 +11,7 @@ import pandas as pd
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
-from features import (
+from ml.features import (
     ACTUARIAL_DEFAULTS,
     ACTUARIAL_RAW_COLUMNS,
     assign_risk_tier,
@@ -21,8 +21,9 @@ app = Flask(__name__)
 CORS(app)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "model.pkl")
-METRICS_PATH = os.path.join(BASE_DIR, "metrics.json")
+ML_DIR = os.path.join(BASE_DIR, "ml")
+MODEL_PATH = os.path.join(ML_DIR, "model.pkl")
+METRICS_PATH = os.path.join(ML_DIR, "metrics.json")
 
 with open(MODEL_PATH, "rb") as f:
     MODEL_BUNDLE: dict[str, Any] = pickle.load(f)

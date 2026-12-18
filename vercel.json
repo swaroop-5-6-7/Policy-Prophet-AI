@@ -10,31 +10,7 @@
             "use": "@vercel/static"
         },
         {
-            "src": "docs.html",
-            "use": "@vercel/static"
-        },
-        {
-            "src": "products.html",
-            "use": "@vercel/static"
-        },
-        {
-            "src": "security.html",
-            "use": "@vercel/static"
-        },
-        {
-            "src": "styles.css",
-            "use": "@vercel/static"
-        },
-        {
-            "src": "script.js",
-            "use": "@vercel/static"
-        },
-        {
-            "src": "doctor.json",
-            "use": "@vercel/static"
-        },
-        {
-            "src": "home.json",
+            "src": "web/**",
             "use": "@vercel/static"
         }
     ],

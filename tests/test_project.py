@@ -4,13 +4,18 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import unittest
 
 import numpy as np
 import pandas as pd
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 from app import app
-from features import (
+from ml.features import (
     ACTUARIAL_RAW_COLUMNS,
     ActuarialFeatureEngineer,
     assign_risk_tier,
@@ -22,13 +27,13 @@ class PolicyProphetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.client = app.test_client()
-        cls.base_dir = os.path.dirname(os.path.abspath(__file__))
+        cls.ml_dir = os.path.join(ROOT_DIR, "ml")
 
     def test_artifacts_exist(self) -> None:
         for fname in ("model.pkl", "metrics.json", "insurance.csv", "insurance_actuarial.csv"):
             self.assertTrue(
-                os.path.exists(os.path.join(self.base_dir, fname)),
-                f"Expected artifact {fname} to exist.",
+                os.path.exists(os.path.join(self.ml_dir, fname)),
+                f"Expected artifact ml/{fname} to exist.",
             )
 
     def test_feature_engineer_actuarial(self) -> None:
